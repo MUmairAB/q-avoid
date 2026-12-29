@@ -39,6 +39,17 @@ class Encounter:
     miss_distance: float = np.nan
 
 
+# Last CDM of ESA event 12555, already projected, so that the code can run
+# without the dataset. ESA reported a risk of 3.4e-4 for it.
+EXAMPLE_ENCOUNTER = Encounter(
+    event_id=12555,
+    mean=np.array([-37.66286738, -545.44658324]),
+    sigma=np.array([81.25517471, 1747.82296127]),
+    hbr=10.0,
+    esa_log_risk=-3.4710,
+)
+
+
 def load_kelvins(path, min_log_risk=-6.0):
     """Return the latest CDM of every event whose ESA risk is above a floor.
 

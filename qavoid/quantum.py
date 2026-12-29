@@ -119,8 +119,6 @@ def amplified_circuit(a_circuit, grover, k):
     return qc
 
 
-# ---- maximum-likelihood amplitude estimation --------------------------------
-
 def mlae_schedule(n_powers):
     """k = 0, 1, 2, 4, ..., 2^(n_powers - 2). Exponentially spaced powers are
     what give the Heisenberg-like ~1/N error scaling."""
@@ -166,6 +164,28 @@ def run_mlae_qiskit(circuits, schedule, shots, sampler):
     """Full run on a Qiskit sampler (V2 primitive). Returns (estimate, hits)."""
     result = sampler.run(circuits, shots=shots).result()
     hits = [r.data.c.get_counts().get("1", 0) for r in result]
+    return mlae_fit(schedule, hits, shots), hits
+
+
+def run_mlae_backend(a_circuit, schedule, shots, backend, **run_options):
+    """Full run as one job on a Qiskit backend. Returns (estimate, hits).
+
+    Some remote backends take only one circuit per job, so the circuits for all
+    k run side by side on separate qubits. This needs 7 qubits for each k.
+    """
+    n_qubits = a_circuit.num_qubits
+    grover = build_grover(a_circuit)
+    job_circuit = QuantumCircuit(n_qubits * len(schedule), len(schedule))
+    for i, k in enumerate(schedule):
+        qubits = range(i * n_qubits, (i + 1) * n_qubits)
+        job_circuit.compose(amplified_circuit(a_circuit, grover, k), qubits, [i], inplace=True)
+
+    job = backend.run(transpile(job_circuit, backend), shots=shots, **run_options)
+    counts = job.result().get_counts()
+
+    # Qiskit writes classical bit 0 as the last character
+    hits = [sum(count for bits, count in counts.items() if bits[-1 - i] == "1")
+            for i in range(len(schedule))]
     return mlae_fit(schedule, hits, shots), hits
 
 
