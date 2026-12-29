@@ -6,8 +6,6 @@ Satellite operators decide whether to burn fuel on an avoidance maneuver based o
 
 Q-Avoid took **1st place at the ACENET (Atlantic Canada) node of the [Qollab x IonQ Hackathon 2026](https://qollab.xyz/explore/hackathon-2026/acenet)**, out of 26 projects. It also received the node's awards for Most Impact and Best of Quantum Impact. The judged version is on [Qollab](https://qollab.xyz/u/tushitag/q-avoid?v=v1.6).
 
-Made by Tushita Govindaraj and Muhammad Umair Akram Butt (team RAI-Lab, University of New Brunswick).
-
 ## Results
 
 All results use the last CDM of 365 real events from the ESA Kelvins Collision Avoidance dataset, simulated on Qiskit 2.x.
