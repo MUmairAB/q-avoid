@@ -1,4 +1,6 @@
 -r requirements.txt
-pylatexenc
-jinja2
+notebook
 ipykernel
+jinja2
+pylatexenc
+pytest
